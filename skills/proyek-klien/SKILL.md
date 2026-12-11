@@ -127,7 +127,7 @@ Extra elements for specific types:
 ### Task Board (database, full page)
 
 - **Title**: Task Name.
-- **Formula (text)**: Task ID — `"T-" + substring(replaceAll(id(), "-", ""), 0, 6).toUpperCase()`. Auto-generated and unique.
+- **Formula (text)**: Task ID — `"T-" + upper(substring(replaceAll(id(), "-", ""), 0, 6))`. Auto-generated and unique.
 - **Status**: `Backlog`, `To Do`, `In Progress`, `Internal Review`, `Client Review`, `Revision`, `Done`.
 - **Select — Phase**: `Scope`, `Contract`, `Discovery`, `Design`, `Build`, `Review`, `Handover`, `Support`.
 - **Select — Deliverable**: the deliverable the task feeds, matching the Deliverables database.
@@ -318,7 +318,7 @@ Follow this order exactly. Later steps depend on earlier ones, and a wrong relat
 6. **Create the Task Board database** with all properties, formulas, and the Status/Phase/Priority/Estimate option sets. Add the Task ID formula last so the property list is not disturbed.
 7. **Create the relations**: Task Board → Project Team, Task Board → Client contacts, Task Board → Timeline, Task Board → Deliverables, Task Board → Acceptance criteria, Task Board → Change requests, Task Board → Support tickets, Deliverables → Acceptance criteria, Deliverables → Timeline, Timeline → Quote and contract, Change requests → Quote and contract. Notion creates the matching side automatically; verify both sides exist before adding anything else.
 8. **Add the rollups on Project Team** now that the relation works: Task Count, Completed Count, Active Count. Then add the `Progress` formula, which depends on the rollups.
-9. **Create the views** on every database, including the waiting-on-client and awaiting-acceptance views. Set filters and groupings now, while the data is small.
+9. **Create the views** on every database, including the waiting-on-client and awaiting-acceptance views. Set filters and groupings now, while the data is small. The Notion API cannot create views: write this view list into the database description so it can be created in the Notion UI.
 10. **Fill the Project Team and Client contacts databases** with the real people and their roles. Check that the `Tasks` relation and the rollups respond.
 11. **Fill Timeline, Deliverables, Acceptance criteria, and the Quote and contract database** from the confirmed scope and quote.
 12. **Fill the Task Board** with the tasks, phase by phase, in the order the plan was approved.

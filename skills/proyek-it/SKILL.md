@@ -123,7 +123,7 @@ Additional phases for specific types:
 | Property | Type | Options / configuration |
 |---|---|---|
 | Task Name | Title | — |
-| Task ID | Formula (text) | `"T-" + substring(replaceAll(id(), "-", ""), 0, 6).toUpperCase()`. Auto-generated and unique. If a sortable sequential number is needed, add a `Seq` number property and set it to the next value at creation time. |
+| Task ID | Formula (text) | `"T-" + upper(substring(replaceAll(id(), "-", ""), 0, 6))`. Auto-generated and unique. If a sortable sequential number is needed, add a `Seq` number property and set it to the next value at creation time. |
 | Status | Status | `Backlog`, `To Do`, `In Progress`, `Review/QA`, `Done`. Include `Blocked` if the team uses it. |
 | Phase | Select | `Discovery`, `Design`, `Development`, `QA/Testing`, `Release`, `Maintenance` (+ type-specific phases) |
 | Module | Select | Product area, e.g. `Auth`, `Core Loop`, `Payments`, `API`, `Infra`, `Data`, `Content`, `UI`. Add the project's own modules. |
@@ -169,7 +169,7 @@ Add if the team needs it: `Blocked By` (relation to Task Board, self-relation) f
 | Property | Type | Options / configuration |
 |---|---|---|
 | Title | Title | Short symptom summary. |
-| ID | Formula (text) | `"B-" + substring(replaceAll(id(), "-", ""), 0, 6).toUpperCase()` |
+| ID | Formula (text) | `"B-" + upper(substring(replaceAll(id(), "-", ""), 0, 6))` |
 | Status | Status | `New`, `Reproduced`, `In Progress`, `Needs Info`, `Fixed`, `Closed`. `Closed` is reached only after the fix is verified in a build that shipped or was accepted. |
 | Severity | Select | `Critical`, `High`, `Medium`, `Low` |
 | Severity Weight | Formula (number) | `if(prop("Severity") == "Critical", 4, if(prop("Severity") == "High", 3, if(prop("Severity") == "Medium", 2, 1)))` — used to sort. |
@@ -178,7 +178,7 @@ Add if the team needs it: `Blocked By` (relation to Task Board, self-relation) f
 | Found In | Text | Version, build, or environment where it appears. |
 | Reported Date | Date | When it was found. |
 | Target Date | Date | Committed fix date. |
-| Age (days) | Formula (number) | `dateDifference(now(), prop("Reported Date"))` |
+| Age (days) | Formula (number) | `dateBetween(now(), prop("Reported Date"), "days")` |
 | Open | Formula (checkbox) | `prop("Status") != "Fixed" && prop("Status") != "Closed"` |
 
 **Severity definitions** (write these into the database description):
@@ -301,7 +301,7 @@ Follow this order exactly. Later steps depend on earlier ones, and a wrong relat
 5. **Create the relation from Task Board to Project Team**, then add the matching `Tasks` relation on the Project Team side. Notion creates the second side automatically; verify both sides exist before adding anything else.
 6. **Add the rollups on Project Team** now that the relation works: Task Count, Completed Count, Active Count. Then add the `Progress` formula, which depends on the rollups.
 7. **Create the Bug Tracker database** with its properties, formulas, and the severity list. Add its relation to Task Board (so a fix task can be linked) or to the Module select, depending on the chosen design.
-8. **Create the views** on every database: All tasks, By Status, By Phase, By Owner, Overdue, Critical path, plus the bug views. Set filters and groupings now, while the data is small.
+8. **Create the views** on every database: All tasks, By Status, By Phase, By Owner, Overdue, Critical path, plus the bug views. Set filters and groupings now, while the data is small. The Notion API cannot create views: write this view list into the database description so it can be created in the Notion UI.
 9. **Fill the Project Team database** with the real members and their roles. Check that the `Tasks` relation and the rollups respond.
 10. **Fill the Task Board** with the planned tasks, phase by phase, in the order the plan was approved. Set owner, phase, priority, estimate, and a written definition of done in Notes for every task.
 11. **Create the content pages**: Home page, Timeline, Testing Plan, Meeting Notes, Technical Docs and its sub-pages, Product Brief and SRS/SDS if included, Release and Maintenance.
@@ -376,6 +376,7 @@ When new work is requested:
 | **Approval pending** | List every item waiting for approval, with who must approve, when it was requested, and what it blocks. Mark the blocked tasks. Escalate in the report rather than pushing the task forward. |
 | **Feature or relation cannot be created** | Say plainly what failed and why. Create everything that does not depend on it. Leave the missing part documented in the Home page "Open questions" and in the final report. Never fake a relation with a text field and call it done. |
 | **Formula errors** | Notion formulas break on empty values. Use `if(empty(prop("X")), 0, ...)` and `if(prop("Count") == 0, 0, ...)` around every division. Fix the formula, then re-check the rollups that depend on it. |
+| **"Cannot find function" when creating a formula** | The function name is wrong for the API version. Uppercase is `upper(...)`, not `.toUpperCase()`. A date difference is `dateBetween(date1, date2, "days")`, not `dateDifference(...)`. Boolean operators are `and(...)`, `or(...)`, and `&&`; a negation is `not(...)`. |
 | **Rollup shows nothing** | The relation is usually one-way or empty. Verify both sides exist, that the rollup points at the right property, and that the target property is a formula or number rather than a text field. |
 | **Duplicate workspace found** | Do not merge. Report both, ask which one is authoritative, and continue in the chosen one. |
 | **Notion API or permission error** | Report the exact error. Check that the integration is shared with the parent page. Continue with the parts that do not need that page, and list what is blocked. |

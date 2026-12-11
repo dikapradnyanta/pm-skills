@@ -126,7 +126,7 @@ Extra elements for specific types:
 ### Task Board (database, full page)
 
 - **Title**: Task Name.
-- **Formula (text)**: Task ID — `"T-" + substring(replaceAll(id(), "-", ""), 0, 6).toUpperCase()`. Auto-generated and unique.
+- **Formula (text)**: Task ID — `"T-" + upper(substring(replaceAll(id(), "-", ""), 0, 6))`. Auto-generated and unique.
 - **Status**: `Backlog`, `To Do`, `In Progress`, `Writing`, `Analysis`, `Review`, `Done`.
 - **Select — Phase**: `Framing`, `Literature review`, `Methodology`, `Data collection`, `Analysis`, `Writing`, `Revision`, `Submission`.
 - **Select — Workstream**: `Background`, `Literature review`, `Methodology`, `Data`, `Analysis`, `Results`, `Discussion`, `Conclusion`, `Abstract`, `References`, `Format and submission`, `Administration`.
@@ -300,7 +300,7 @@ Follow this order exactly. Later steps depend on earlier ones, and a wrong relat
 7. **Create the Task Board database** with all properties, formulas, and the Status/Phase/Priority/Estimate option sets. Add the Task ID formula last so the property list is not disturbed.
 8. **Create the relations**: Task Board → Project Team, Task Board → Timeline, Task Board → Literature (many to many), Task Board → Data register (many to many), Task Board → Revision log, Task Board → Research log. Notion creates the matching side automatically; verify both sides exist before adding anything else.
 9. **Add the rollups on Project Team** now that the relation works: Task Count, Completed Count, Active Count. Then add the `Progress` formula, which depends on the rollups.
-10. **Create the views** on every database, including the reading-status and feedback views. Set filters and groupings now, while the data is small.
+10. **Create the views** on every database, including the reading-status and feedback views. Set filters and groupings now, while the data is small. The Notion API cannot create views: write this view list into the database description so it can be created in the Notion UI.
 11. **Fill the Project Team database** with the researcher, the supervisor, and any collaborators. Check that the `Tasks` relation and the rollups respond.
 12. **Fill the Timeline** with the milestones derived from the deadline, then the Literature database and the Data register with the sources and datasets the user has supplied.
 13. **Fill the Task Board** with the tasks, phase by phase, in the order the plan was approved.

@@ -125,7 +125,7 @@ Extra phases for specific types:
 | Property | Type | Options / configuration |
 |---|---|---|
 | Task Name | Title | — |
-| Task ID | Formula (text) | `"T-" + substring(replaceAll(id(), "-", ""), 0, 6).toUpperCase()`. Auto-generated and unique. Add a `Seq` number property if a sortable sequential number is needed. |
+| Task ID | Formula (text) | `"T-" + upper(substring(replaceAll(id(), "-", ""), 0, 6))`. Auto-generated and unique. Add a `Seq` number property if a sortable sequential number is needed. |
 | Status | Status | `Backlog`, `To Do`, `In Progress`, `Review`, `Revision`, `Done` |
 | Phase | Select | `Concept`, `Pre-production`, `Production`, `Review`, `Publishing`, `Post-delivery` (+ type-specific phases) |
 | Deliverable | Relation | → Deliverables. Empty for tasks that support the project rather than produce a deliverable. |
@@ -316,7 +316,7 @@ Follow this order exactly. Later steps depend on earlier ones, and a wrong relat
 6. **Create the relations**: Task Board → Project Team, Task Board → Deliverables, and Revision Log → Deliverables. Notion creates the matching side automatically; verify both sides exist before adding anything else.
 7. **Add the rollups on Project Team** now that the relation works: Task Count, Completed Count, Active Count. Then add the `Progress` formula, which depends on the rollups.
 8. **Create the Revision Log database** with its properties and formulas.
-9. **Create the views** on every database: All tasks, By Status, By Deliverable, Awaiting approval, Overdue, Publishing this week, plus the deliverable and revision views. Set filters and groupings now, while the data is small.
+9. **Create the views** on every database: All tasks, By Status, By Deliverable, Awaiting approval, Overdue, Publishing this week, plus the deliverable and revision views. Set filters and groupings now, while the data is small. The Notion API cannot create views: write this view list into the database description so it can be created in the Notion UI.
 10. **Fill the Project Team database** with the real members and their roles. Check that the `Tasks` relation and the rollups respond.
 11. **Fill the Deliverables database** with the agreed deliverables: format, spec, owner, approver, revision limit, due date.
 12. **Fill the Task Board** with the planned tasks, phase by phase, in the order the plan was approved. Set owner, phase, priority, estimate, and a written definition of done in Notes for every task.

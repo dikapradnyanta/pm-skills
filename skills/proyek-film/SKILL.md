@@ -121,7 +121,7 @@ Extra phases for specific types:
 ### Task Board (database, full page)
 
 - **Title**: Task Name.
-- **Formula (text)**: Task ID — `"T-" + substring(replaceAll(id(), "-", ""), 0, 6).toUpperCase()`. Auto-generated and unique.
+- **Formula (text)**: Task ID — `"T-" + upper(substring(replaceAll(id(), "-", ""), 0, 6))`. Auto-generated and unique.
 - **Status**: `Backlog`, `To Do`, `In Progress`, `Shooting`, `Review`, `Done`.
 - **Select — Phase**: `Development`, `Pre-production`, `Production`, `Post-production`, `Distribution`, `Wrap`.
 - **Select — Department**: `Production`, `Direction`, `Camera`, `Lighting`, `Grip`, `Sound`, `Art`, `Wardrobe`, `Hair & Makeup`, `Script`, `Cast`, `VFX`, `Edit`, `Colour`, `Sound Post`, `Locations`, `Legal`, `Production Office`, `Distribution`.
@@ -311,7 +311,7 @@ Follow this order exactly. Later steps depend on earlier ones, and a wrong relat
 5. **Create the Task Board database** with all properties, formulas, and the Status/Phase/Priority/Estimate option sets. Add the Task ID formula last so the property list is not disturbed.
 6. **Create the relations**: Task Board → Project Team, Task Board → Shoot Schedule, Shoot Schedule → Locations, Locations → Permits and Releases, Scene and Shot list → Shoot Schedule, Budget → Shoot Schedule. Notion creates the matching side automatically; verify both sides exist before adding anything else.
 7. **Add the rollups on Project Team** now that the relation works: Task Count, Completed Count, Active Count. Then add the `Progress` formula, which depends on the rollups.
-8. **Create the views** on every database, including the shoot-day groupings and the scenes-to-shoot view. Set filters and groupings now, while the data is small.
+8. **Create the views** on every database, including the shoot-day groupings and the scenes-to-shoot view. Set filters and groupings now, while the data is small. The Notion API cannot create views: write this view list into the database description so it can be created in the Notion UI.
 9. **Fill the Project Team database** with the real crew and cast and their roles. Check that the `Tasks` relation and the rollups respond.
 10. **Fill Locations, Permits, Shoot Schedule, Budget, and the shot list** from the confirmed plan, then fill the Task Board with the tasks, phase by phase, in the order the plan was approved.
 11. **Create the content pages**: Home, Script and Breakdown, Shoot Schedule, Call Sheets, Locations and Permits, Releases, Budget, Post-production, Backup and Media, Meeting Notes, and the Production Brief if included.

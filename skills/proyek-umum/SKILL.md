@@ -139,7 +139,7 @@ Phase rules:
 ### Task Board (database, full page)
 
 - **Title**: Task Name.
-- **Formula (text)**: Task ID — `"T-" + substring(replaceAll(id(), "-", ""), 0, 6).toUpperCase()`. Auto-generated and unique.
+- **Formula (text)**: Task ID — `"T-" + upper(substring(replaceAll(id(), "-", ""), 0, 6))`. Auto-generated and unique.
 - **Status**: `Backlog`, `To Do`, `In Progress`, `Blocked`, `Review`, `Done`.
 - **Select — Phase**: the phases proposed in section 3, one option per phase.
 - **Select — Workstream**: the deliverable or area the task belongs to.
@@ -266,7 +266,7 @@ Follow this order exactly. Later steps depend on earlier ones, and a wrong relat
 5. **Create the Task Board database** with all properties, formulas, and the Status/Phase/Priority/Estimate option sets. Add the Task ID formula last so the property list is not disturbed.
 6. **Create the relations**: Task Board → Project Team, Task Board → Timeline, Task Board → Risks (on the mitigation task side), Task Board → Decisions. Notion creates the matching side automatically; verify both sides exist before adding anything else.
 7. **Add the rollups on Project Team** now that the relation works: Task Count, Completed Count, Active Count. Then add the `Progress` formula, which depends on the rollups.
-8. **Create the views** on every database. Set filters and groupings now, while the data is small.
+8. **Create the views** on every database. Set filters and groupings now, while the data is small. The Notion API cannot create views: write this view list into the database description so it can be created in the Notion UI.
 9. **Fill the Project Team database** with the real people and their roles. Check that the `Tasks` relation and the rollups respond.
 10. **Fill the Timeline and Risks** from the confirmed plan, then fill the Task Board with the tasks, phase by phase, in the order the plan was approved.
 11. **Create the content pages**: Home, Project Brief if included, Scope and Plan, Meeting Notes.
@@ -439,4 +439,3 @@ Verify every item before telling the user the workspace is ready. Report any fai
 - [ ] No credential, personal data, or confidential document appears anywhere in the workspace.
 - [ ] Every figure in the Progress Report is traceable to a board view. Every unknown is written as "not filled in" and listed in Open questions.
 - [ ] Nothing was sent or published outside Notion.
-- [ ] The `dist/` zip for this skill matches the current `SKILL.md` byte for byte, with the structure `<skill-name>/SKILL.md`.

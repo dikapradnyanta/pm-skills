@@ -40,12 +40,12 @@ Starting a project usually means an empty page, a half-made task list, and notes
 
 | Command | For | Highlights |
 |---|---|---|
-| [`/proyek-it`](skills/proyek-it/SKILL.md) | Software, web, game, data/AI, IoT | Bug Tracker, Testing Plan, maintenance |
-| [`/proyek-kreatif`](skills/proyek-kreatif/SKILL.md) | Design, content, campaign, event | Deliverables, revision log |
-| [`/proyek-film`](skills/proyek-film/SKILL.md) | Film and video | Shoot schedule, shot list, budget |
-| [`/proyek-riset`](skills/proyek-riset/SKILL.md) | Thesis, paper, grant | Literature, supervision log |
-| [`/proyek-klien`](skills/proyek-klien/SKILL.md) | Freelance and client work | Quote, payment terms, handover |
-| [`/proyek-umum`](skills/proyek-umum/SKILL.md) | Competition, business, study, other | Structure adapts to the project |
+| [`/proyek-it`](skills/proyek-it/SKILL.md) | Software, web, game, data/AI, IoT | Bug Tracker, Testing Plan, release and maintenance |
+| [`/proyek-kreatif`](skills/proyek-kreatif/SKILL.md) | Design, content, campaign, event | Deliverables, revision log, asset rights, publishing calendar |
+| [`/proyek-film`](skills/proyek-film/SKILL.md) | Film and video | Shot list, shoot schedule, call sheets, permits, budget |
+| [`/proyek-riset`](skills/proyek-riset/SKILL.md) | Thesis, paper, grant | Literature database, ethics and data management, supervision log |
+| [`/proyek-klien`](skills/proyek-klien/SKILL.md) | Freelance and client work | Scope and exclusions, quote, change requests, acceptance criteria, handover |
+| [`/proyek-umum`](skills/proyek-umum/SKILL.md) | Competition, business, study, other | Structure adapts to the project; redirects to a specialised skill |
 
 *Proyek* is Indonesian for "project".
 

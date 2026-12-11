@@ -142,11 +142,3 @@ Ideas and fixes are welcome. Fork the repository, edit the `SKILL.md` you want t
   <img src="https://contrib.rocks/image?repo=dikapradnyanta/pm-skills" alt="Contributors">
 </a>
 
-## Star history
-
-<a href="https://star-history.com/#dikapradnyanta/pm-skills&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=dikapradnyanta/pm-skills&type=Date&theme=dark">
-    <img src="https://api.star-history.com/svg?repos=dikapradnyanta/pm-skills&type=Date" alt="Star history chart">
-  </picture>
-</a>
